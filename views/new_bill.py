@@ -80,9 +80,11 @@ locked = saved is not None
 
 # ---------------------------------------------------------------- details --
 st.markdown("#### 1. Customer & Vehicle Details")
-c1, c2, c3 = st.columns(3)
+c1, c2, c2b, c3 = st.columns(4)
 name = c1.text_input("Customer Name *", key="nb_name", disabled=locked)
 phone = c2.text_input("Phone No. *", key="nb_phone", max_chars=10, placeholder="10-digit mobile", disabled=locked)
+gstin = c2b.text_input("Customer GSTIN", key="nb_gstin", max_chars=15, placeholder="Optional, 15 characters",
+                       disabled=locked)
 bill_date = c3.date_input("Bill Date", value=now_ist().date(), key="nb_date", format="DD/MM/YYYY", disabled=locked)
 
 c4, c5, c6 = st.columns(3)
@@ -248,6 +250,9 @@ def _validate() -> list[str]:
         errors.append("Customer name is required.")
     if not re.fullmatch(r"\d{10}", phone.strip()):
         errors.append("Phone number must be exactly 10 digits.")
+    g = gstin.strip().upper()
+    if g and not re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]", g):
+        errors.append("Customer GSTIN is not valid (15 characters, e.g. 09ABCDE1234F1Z5). Leave it blank if not needed.")
     errors.extend(custom_errors)
     if not items and not custom_errors:
         errors.append("Add at least one service.")
@@ -276,6 +281,7 @@ else:
         payment_mode=payment,
         items=items,
         totals=totals,
+        customer_gstin=gstin.strip().upper(),
     )
 
 a1, a2, a3, _ = st.columns([1.3, 1.3, 1.3, 3])

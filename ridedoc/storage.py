@@ -32,12 +32,13 @@ BILL_HEADERS = [
     "Registration No", "Mileage (km)", "Vehicle Segment", "Payment Mode",
     "Sub Total", "CGST %", "CGST", "SGST %", "SGST", "Total incl. GST",
     "Coupon Code", "Discount", "Grand Total", "No. of Services",
+    "Customer GSTIN",  # added later: keep new columns at the end so older logs still line up
 ]
 ITEM_HEADERS = ["Invoice No", "S.No", "Service", "Rate", "Qty", "Amount", "GST %", "GST", "Total"]
 NUMERIC_BILL_COLS = ["Sub Total", "CGST %", "CGST", "SGST %", "SGST", "Total incl. GST",
                      "Discount", "Grand Total", "No. of Services"]
 TEXT_BILL_COLS = ["Invoice No", "Time", "Customer Name", "Phone", "Vehicle Model", "Registration No",
-                  "Mileage (km)", "Vehicle Segment", "Payment Mode", "Coupon Code"]
+                  "Mileage (km)", "Vehicle Segment", "Payment Mode", "Coupon Code", "Customer GSTIN"]
 DATE_FMT = "%d-%m-%Y"
 CACHE_TTL_SECONDS = 60  # limits Google API calls while users click around
 
@@ -257,6 +258,7 @@ def save_bill(bill: Bill) -> Bill:
             float(t.subtotal), float(t.cgst_rate * 100), float(t.cgst),
             float(t.sgst_rate * 100), float(t.sgst), float(t.gross_total),
             t.coupon_code or "", float(t.discount), float(t.grand_total), len(bill.items),
+            bill.customer_gstin,
         ]
         item_rows = [[bill.invoice_no, n, i.service, float(i.rate), (i.qty if isinstance(i.qty, int) else float(i.qty)), float(i.amount),
                       float(i.gst_rate * 100), float(i.gst), float(i.total)]
@@ -324,6 +326,7 @@ def load_bill(invoice_no: str) -> Bill | None:
         payment_mode=_str(record["Payment Mode"]),
         items=items,
         totals=totals,
+        customer_gstin=_str(record["Customer GSTIN"]),
     )
 
 

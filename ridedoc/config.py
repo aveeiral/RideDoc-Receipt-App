@@ -14,6 +14,7 @@ BILLS_LOG_FILE = DATA_DIR / "bills_log.xlsx"
 
 # ---- Business details printed on the bill -------------------------------
 BUSINESS_NAME = "RIDEDOC"
+BUSINESS_GSTIN = "09CCEPA1033R1ZL"
 BUSINESS_CONTACT_LINE = "Mob.: 8960007787 ( Prayagraj, U.P. Pin Code : 211003 )"
 BUSINESS_WEB_LINE = "www.ridedoc.in | ridedoc247@gmail.com"
 

@@ -98,6 +98,7 @@ class Bill:
     payment_mode: str
     items: list[LineItem] = field(default_factory=list)
     totals: BillTotals | None = None
+    customer_gstin: str = ""  # optional
 
 
 def lookup_coupon(code: str) -> Decimal | None:

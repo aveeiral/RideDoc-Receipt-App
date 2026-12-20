@@ -76,6 +76,9 @@ def _letterhead(pdf: FPDF) -> None:
     pdf.set_font("Helvetica", "B", 34)
     pdf.cell(text_w, 14, _t(config.BUSINESS_NAME), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_x(text_x)
+    pdf.set_font("Helvetica", "", 9.5)
+    pdf.cell(text_w, 5, _t(f"GSTIN : {config.BUSINESS_GSTIN}"), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_x(text_x)
     pdf.set_font("Helvetica", "B", 9.5)
     pdf.cell(text_w, 5, _t(config.BUSINESS_CONTACT_LINE), align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_x(text_x)
@@ -115,7 +118,8 @@ def _details(pdf: FPDF, bill: Bill) -> None:
                              ("Time", bill.bill_time),
                              ("Payment", bill.payment_mode)]),
         ("Customer Details", [("Name", bill.customer_name),
-                              ("Phone", bill.phone)]),
+                              ("Phone", bill.phone)]
+                             + ([("GSTIN", bill.customer_gstin)] if bill.customer_gstin else [])),
         ("Vehicle Details", [("Model", bill.vehicle_model),
                              ("Reg. No.", bill.reg_no),
                              ("Mileage", f"{bill.mileage} km" if bill.mileage else ""),
